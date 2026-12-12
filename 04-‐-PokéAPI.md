@@ -3,6 +3,7 @@
 ### Retrofit
 
 - Retrofit + Gson, endpoint `pokemon/{id}`.
+- Klient je jeden pro celou aplikaci: `object PokeApiClient` (stejný nápad jako `object` u databáze).
 
 ### Z JSON do databáze
 
@@ -26,6 +27,7 @@
 ### Typy
 
 - `TypeChips`: barevné štítky, české názvy.
+- Pokémon má nejvýš dva typy, proto jsou v layoutu dva `TextView` (`textType1`, `textType2`), kód jim nastaví text, barvu a druhý případně skryje.
 
 ---
 

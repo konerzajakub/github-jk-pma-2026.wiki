@@ -12,7 +12,15 @@ Na Androidu je každá celá obrazovka **aktivita**. Kdyby každá záložka byl
 
 Obrazovka chytání a detail Pokémona zabírají celý displej a lištu nepotřebují, ty jsou jako samostatné aktivity.
 
+Fragment do místa v aktivitě vkládám stejně jako na cvičení s fragmenty: `supportFragmentManager.beginTransaction().replace(...)`. Každé tlačítko lišty vymění obsah za nový fragment své záložky.
+
 Texty, které uživatel vidí, jsou česky v `strings.xml`, kód je anglicky.
+
+### Propojení XML s kódem
+
+Ke každému prvku z layoutu se z kódu dostanu přes **ViewBinding**. Po zapnutí v `build.gradle.kts` (`buildFeatures { viewBinding = true }`) Android Studio vyrobí ke každému layoutu třídu, například `FragmentWanderBinding` k `fragment_wander.xml`, a v ní je každý prvek s `android:id` jako vlastnost: `binding.btnAction`, `binding.textStatus`. Nemusím hledat prvky přes `findViewById` a překladač pohlídá, že prvek existuje.
+
+Ve fragmentu se binding vytváří v `onCreateView` a v `onDestroyView` se nastaví na `null`, protože fragment může žít déle než jeho obrazovka.
 
 ## 1.2 Vzhled
 
@@ -22,11 +30,17 @@ Záložky i obrazovka chytání mají nahoře stejnou červenou hlavičku: vlevo
 
 <img src="/konerzajakub/github-jk-pma-2026/wiki/images/hlavicky.png" width="480">
 
-Nechtěl jsem ji kopírovat do každého layoutu. XML layouty umí vložit jiný layout přes `<include>`, tak je hlavička jednou ve `view_header.xml` a text se jí nastavuje přes malou třídu `Header`.
+Nechtěl jsem ji kopírovat do každého layoutu. XML layouty umí vložit jiný layout přes `<include>`, tak je hlavička jednou ve `view_header.xml`. Když má `<include>` své `android:id`, ViewBinding ho zpřístupní jako vnořený binding, takže text nastavím jedním řádkem:
+
+```kotlin
+binding.header.textHeaderTitle.text = getString(R.string.tab_wander)
+```
+
+Ikona Pokéballu ve štítku je v XML přes `android:drawableStart`.
 
 ### Edge-to-edge
 
-Nové verze Androidu kreslí aplikaci i pod stavový řádek s hodinami. Chtěl jsem, aby tam pokračovala červená hlavička, ale text nesmí být pod hodinami. Android aplikaci pošle **insets**, tedy kolik místa zabírá stavový řádek a spodní lišta systému, a o tolik obsah odsadím.
+Nové verze Androidu kreslí aplikaci i pod stavový řádek s hodinami. Chtěl jsem, aby tam pokračovala červená hlavička, ale text nesmí být pod hodinami. Android aplikaci pošle **insets**, tedy kolik místa zabírá stavový řádek a spodní lišta systému, a o tolik obsah odsadím. Je to stejný kód, jaký má každá nová aktivita ze šablony. Navíc jsem jen v `enableEdgeToEdge` nastavil `SystemBarStyle.dark`, aby ikony ve stavovém řádku byly na červené hlavičce bílé.
 
 ## 1.3 Navigace
 
